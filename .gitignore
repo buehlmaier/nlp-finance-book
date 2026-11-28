@@ -26,6 +26,12 @@ data-*
 !data-10K-BA-2025.txt
 !data-10K-BA-index.csv
 
+# Same reasoning: daily closes for Boeing and the S&P 500 saved by
+# code-sentiment-returns.py (whose comment promises the repo ships
+# them); frozen so the return numbers reproduce even as the data
+# source revises adjusted prices.
+!data-prices-BA-SP500.csv
+
 # API key files must never be committed. The scripts expect them one
 # level above this folder (../code-API-key-*), but ignore them here
 # too in case a copy ends up inside the repo.
