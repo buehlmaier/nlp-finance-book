@@ -33,6 +33,7 @@ The scripts here are identical to the listings printed in the book.
 | File | Description |
 | --- | --- |
 | `data-example-text-document.txt` | Short example document used in the tokenization chapter |
+| `data-gensim-mycorpus.txt` | Tiny example corpus (one document per line) used in the gensim streaming-corpus section |
 | `data-stock-market-extract.csv` | Daily stock market data for a few large technology stocks (from Yahoo Finance), used in the pandas chapters |
 | `data-accounting-extract.csv` | Quarterly accounting data for the same companies (from their SEC filings), used in the pandas chapters |
 

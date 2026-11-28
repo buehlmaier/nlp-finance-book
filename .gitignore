@@ -5,6 +5,7 @@ data-*
 # Data files provided with the book (not produced by any script) are
 # whitelisted here by name.
 !data-example-text-document.txt
+!data-gensim-mycorpus.txt
 !data-accounting-extract.csv
 !data-stock-market-extract.csv
 
