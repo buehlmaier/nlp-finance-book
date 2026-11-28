@@ -1,0 +1,37 @@
+# Python packages used by the book's code listings, pinned to the
+# versions the scripts were verified with (Python 3, Linux,
+# November 2026). Newer versions will usually work too.
+#
+#   pip install -r requirements.txt
+#
+# Some scripts additionally download models or corpora on first run
+# (NLTK data, spaCy/Stanza models, Hugging Face models); each script
+# contains the relevant download line or instructions.
+afinn==0.1
+alpha-vantage==3.0.0
+beautifulsoup4==4.15.0
+datasets==5.0.1
+evaluate==0.4.6
+gensim==4.4.0
+matplotlib==3.11.1
+nltk==3.10.3
+numpy==2.2.6
+pandas==3.0.5
+pandasql==0.7.3
+pysentiment2==0.1.1
+requests==2.34.2
+scikit-learn==1.9.0
+scipy==1.18.0
+selenium==4.49.0
+sentencepiece==0.2.3
+six==1.17.0
+spacy==3.8.15
+stanza==1.14.0
+tensorflow==2.21.0
+textblob==0.20.1
+torch==2.13.0
+transformers==5.15.1
+tweepy==4.17.0
+webdriver-manager==4.1.2
+wordcloud==1.9.6
+yfinance==1.6.0

@@ -18,7 +18,15 @@ The scripts here are identical to the listings printed in the book.
   recreate them, and once created they are reused, so each download
   happens only once.
 - Install the Python packages as they are introduced in the book
-  (pandas, NLTK, gensim, scikit-learn, and so on).
+  (pandas, NLTK, gensim, scikit-learn, and so on), or install
+  everything at once with
+
+  ```
+  pip install -r requirements.txt
+  ```
+
+  `requirements.txt` pins the versions the scripts were verified
+  with; newer versions will usually work too.
 
 ## Data files included in the repository
 
