@@ -4,7 +4,7 @@
  
 import pandas as pd
 import numpy as np
-df = pd.read_csv('data-CRSP-extract.csv')
+df = pd.read_csv('data-stock-market-extract.csv')
 df['date'] = pd.to_datetime(df['date'])
 
 # In the first example, we pivot (unstack) `df` to put the returns of

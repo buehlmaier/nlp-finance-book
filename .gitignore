@@ -5,8 +5,8 @@ data-*
 # Data files provided with the book (not produced by any script) are
 # whitelisted here by name.
 !data-example-text-document.txt
-!data-Compustat-extract.csv
-!data-CRSP-extract.csv
+!data-accounting-extract.csv
+!data-stock-market-extract.csv
 
 # API key files must never be committed. The scripts expect them one
 # level above this folder (../code-API-key-*), but ignore them here

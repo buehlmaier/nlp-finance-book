@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 
-df = pd.read_csv('data-CRSP-extract.csv')
+df = pd.read_csv('data-stock-market-extract.csv')
 df.dtypes
 
 # Selecting column(s).

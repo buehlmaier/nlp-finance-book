@@ -25,8 +25,8 @@ The scripts here are identical to the listings printed in the book.
 | File | Description |
 | --- | --- |
 | `data-example-text-document.txt` | Short example document used in the tokenization chapter |
-| `data-Compustat-extract.csv` | Quarterly fundamentals for Apple, used in the pandas chapters *(not yet included)* |
-| `data-CRSP-extract.csv` | Daily stock data for Apple, used in the pandas chapters *(not yet included)* |
+| `data-stock-market-extract.csv` | Daily stock market data for a few large technology stocks (from Yahoo Finance), used in the pandas chapters |
+| `data-accounting-extract.csv` | Quarterly accounting data for the same companies (from their SEC filings), used in the pandas chapters |
 
 ## Notes
 

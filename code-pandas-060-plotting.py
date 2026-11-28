@@ -5,7 +5,7 @@ import pandas as pd
 import numpy as np
 
 # Here we import the data and select the columns we need.
-df = pd.read_csv('data-CRSP-extract.csv')
+df = pd.read_csv('data-stock-market-extract.csv')
 df['date'] = pd.to_datetime(df['date']) # Convert string to `datetime64`.
 df = df[['TICKER', 'date', 'RET']] # Just ticker, date, and stock returns.
 
@@ -16,7 +16,7 @@ df = df.sort_values(['TICKER', 'date']) # Ensure data is sorted before running `
 df['cum_RET'] = \
     df.\
     groupby('TICKER')['RET'].\
-    apply(lambda x: x.cumsum()) # For each ticker, calculate cumulative sum.
+    cumsum() # For each ticker, calculate cumulative sum.
 df.cum_RET = np.exp(df.cum_RET) - 1 # Convert log returns to linear returns.
 del df['RET']  # Don't need raw returns any more for this application.
 

@@ -4,7 +4,7 @@
 import pandas as pd
 import numpy as np
 
-df = pd.read_csv('data-CRSP-extract.csv') # Import from CSV file.
+df = pd.read_csv('data-stock-market-extract.csv') # Import from CSV file.
 df['date'] = pd.to_datetime(df['date'])   # Convert to date (and time).
 df = df[['TICKER', 'date', 'PRC', 'VOL']] # Just need a few columns.
 
