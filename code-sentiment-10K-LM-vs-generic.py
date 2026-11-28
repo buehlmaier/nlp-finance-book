@@ -65,10 +65,10 @@ for name, pos_set, neg_set in [('Harvard-IV', h4_pos, h4_neg),
 n_unc = sum(counts[w] for w in lm_unc & counts.keys())
 print(f'L-M uncertainty share: {n_unc / N:.4f}')
 
-# For comparison, the afinn score from earlier in the chapter, scaled
-# by document length (afinn sums word scores from -5 to +5).
+# For comparison, the AFINN score from earlier in the chapter, scaled
+# by document length (AFINN sums word scores from -5 to +5).
 from afinn import Afinn
-print(f'afinn score per 1000 tokens: {Afinn().score(text) / N * 1000:.2f}')
+print(f'AFINN score per 1000 tokens: {Afinn().score(text) / N * 1000:.2f}')
 
 # Where does the disagreement come from? List the most frequent words
 # in the document that Harvard-IV counts as negative but
