@@ -1,0 +1,45 @@
+# Companion code repository
+
+Code and data accompanying *Text Analytics and Natural Language
+Processing in Finance: A Practical Guide with Python* by Matthias
+Buehlmaier (HKU Business School, The University of Hong Kong).
+
+The scripts here are identical to the listings printed in the book.
+
+## How to run the code
+
+- Run the scripts **from inside this folder**, in the order the book
+  presents them. Some scripts read files that an earlier script in the
+  same chapter saves (for example, the sentiment-analysis scripts in
+  the 10-K chapter build on `code-sentiment-10K-download.py` and
+  `code-sentiment-LM-dictionary.py`).
+- Every file a script downloads or creates has a name starting with
+  `data-`. These files are not part of the repository: the scripts
+  recreate them, and once created they are reused, so each download
+  happens only once.
+- Install the Python packages as they are introduced in the book
+  (pandas, NLTK, gensim, scikit-learn, and so on).
+
+## Data files included in the repository
+
+| File | Description |
+| --- | --- |
+| `data-example-text-document.txt` | Short example document used in the tokenization chapter |
+| `data-Compustat-extract.csv` | Quarterly fundamentals for Apple, used in the pandas chapters *(not yet included)* |
+| `data-CRSP-extract.csv` | Daily stock data for Apple, used in the pandas chapters *(not yet included)* |
+
+## Notes
+
+- **Loughran–McDonald dictionary:** `code-sentiment-LM-dictionary.py`
+  downloads the Master Dictionary from its official distribution link.
+  If the download fails with a "quota exceeded" error, try again later
+  or download the CSV manually from
+  <https://sraf.nd.edu/loughranmcdonald-master-dictionary/> and save it
+  in this folder as `data-LM-master-dictionary.csv`; the scripts will
+  then use the saved copy. The dictionary is free for academic
+  research; see the SRAF page for its terms of use.
+- **API keys:** scripts that access external services (Alpha Vantage,
+  NewsData.io, OpenRouter, X/Twitter) read your personal API key from a
+  file *one level above* this folder (for example,
+  `../code-API-key-alphavantage.py`), so keys can never end up in the
+  repository by accident. The book explains how to create these files.

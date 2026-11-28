@@ -1,0 +1,14 @@
+# Everything the scripts download or generate carries the data- prefix
+# and is regenerable, so git never tracks it.
+data-*
+
+# Data files provided with the book (not produced by any script) are
+# whitelisted here by name.
+!data-example-text-document.txt
+!data-Compustat-extract.csv
+!data-CRSP-extract.csv
+
+# API key files must never be committed. The scripts expect them one
+# level above this folder (../code-API-key-*), but ignore them here
+# too in case a copy ends up inside the repo.
+code-API-key-*
