@@ -14,9 +14,11 @@ The scripts here are identical to the listings printed in the book.
   the 10-K chapter build on `code-sentiment-10K-download.py` and
   `code-sentiment-LM-dictionary.py`).
 - Every file a script downloads or creates has a name starting with
-  `data-`. These files are not part of the repository: the scripts
-  recreate them, and once created they are reused, so each download
-  happens only once.
+  `data-`. Most of these files are not part of the repository: the
+  scripts recreate them, and once created they are reused, so each
+  download happens only once. The exception is the Boeing 10-K
+  snapshot listed below, which is committed so the sentiment chapter
+  runs without the EDGAR download.
 - Install the Python packages as they are introduced in the book
   (pandas, NLTK, gensim, scikit-learn, and so on), or install
   everything at once with
@@ -36,6 +38,8 @@ The scripts here are identical to the listings printed in the book.
 | `data-gensim-mycorpus.txt` | Tiny example corpus (one document per line) used in the gensim streaming-corpus section |
 | `data-stock-market-extract.csv` | Daily stock market data for a few large technology stocks (from Yahoo Finance), used in the pandas chapters |
 | `data-accounting-extract.csv` | Quarterly accounting data for the same companies (from their SEC filings), used in the pandas chapters |
+| `data-10K-BA-<year>.txt` | Boeing 10-K filings (fiscal years 2016-2025), text extracted from SEC EDGAR; a frozen snapshot of the sample behind the numbers printed in the sentiment chapter, so you can skip `code-sentiment-10K-download.py` |
+| `data-10K-BA-index.csv` | Filing dates and accession numbers for those 10-Ks, read by the returns script |
 
 ## Notes
 

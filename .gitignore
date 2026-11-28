@@ -9,6 +9,23 @@ data-*
 !data-accounting-extract.csv
 !data-stock-market-extract.csv
 
+# Frozen snapshot of the Chapter 14 sample: Boeing 10-K text extracted
+# from SEC EDGAR (public domain) plus the filing-date index, exactly
+# the files behind the numbers printed in the book. The book promises
+# these so readers can skip the EDGAR download; they are produced by
+# code-sentiment-10K-download.py but committed as a fixed snapshot.
+!data-10K-BA-2016.txt
+!data-10K-BA-2017.txt
+!data-10K-BA-2018.txt
+!data-10K-BA-2019.txt
+!data-10K-BA-2020.txt
+!data-10K-BA-2021.txt
+!data-10K-BA-2022.txt
+!data-10K-BA-2023.txt
+!data-10K-BA-2024.txt
+!data-10K-BA-2025.txt
+!data-10K-BA-index.csv
+
 # API key files must never be committed. The scripts expect them one
 # level above this folder (../code-API-key-*), but ignore them here
 # too in case a copy ends up inside the repo.
