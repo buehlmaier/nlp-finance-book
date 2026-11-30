@@ -18,7 +18,6 @@ bow = v.fit_transform(cp)
 # matrix. This interpretation of the columns can be retrieved as
 # follows.
 bow.toarray()                   # Print the document-term matrix.
-bow.A                           # Using the `A` property.
 v.get_feature_names_out()       # Which term is in which column?
 # Inverse mapping from feature name to column index.
 v.vocabulary_.get('painting')

@@ -18,17 +18,17 @@ list(corpus)
 for doc in corpus:
     print(doc)
 
-# Here we convert the the corpus back into a dense numpy 2D array.
-length = max(len(doc) for doc in corpus) # Generator epression.
-gensim.matutils.corpus2dense(corpus, num_terms=length)
+# Here we convert the corpus back into a dense numpy 2D array. The
+# number of terms is the number of rows of the original matrix.
+gensim.matutils.corpus2dense(corpus, num_terms=m_np.shape[0])
 
 # Here we use a sparse matrix from SciPy. This can be much more memory
 # efficient than a dense matrix, especially when many matrix elements
 # are zero (as is often the case in text mining).
 import scipy.sparse
 m_sp = scipy.sparse.random(5, 2, density=0.5)
-m_sp.todense()   # Take a look.
-m_sp.A           # Take a look (same as above).
+m_sp.todense()   # Take a look (as a NumPy matrix).
+m_sp.toarray()   # Take a look (as a NumPy array).
 corpus = gensim.matutils.Sparse2Corpus(m_sp)
 list(corpus)
 for doc in corpus:

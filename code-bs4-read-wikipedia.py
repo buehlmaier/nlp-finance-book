@@ -4,9 +4,15 @@
 import re
 import requests
 from bs4 import BeautifulSoup
+# Wikipedia rejects requests that do not identify themselves, so we
+# set a `User-Agent` header (put in your own project and email).
 r = \
     requests.get(
         'https://en.wikipedia.org/wiki/Natural_language_processing',
+        headers={
+            'User-Agent':
+            'MyNLPFetcher/1.0 (https://example.com/myproject; '
+            'myemail@example.com)'},
         timeout=3)
 s = BeautifulSoup(r.text, 'lxml') # Use `lxml` to parse the webpage.
 

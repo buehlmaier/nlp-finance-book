@@ -31,10 +31,9 @@ tfidf = v.fit_transform(cp)
 # matrix. This interpretation of the columns can be retrieved as
 # follows.
 tfidf.toarray()                   # Print the document-term matrix.
-tfidf.A                           # Using the `A` property.
 v.get_feature_names_out()         # Which term is in which column?
 # Inverse mapping from feature name to column index.
 v.vocabulary_.get('painting')
 # Mapping of documents to their tf-idf scores. Words that were not
 # seen in the training corpus are ignored.
-v.transform(['The dry painting.']).A
+v.transform(['The dry painting.']).toarray()
