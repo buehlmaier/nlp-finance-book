@@ -49,7 +49,9 @@ print(DF[['net_tone', 'd_neg']].corrwith(DF['abnormal']))
 
 # Whatever the correlations above turn out to be: n = 10 annual
 # observations from a single firm cannot distinguish signal from
-# luck. In addition, Boeing (like most firms) reports earnings about
-# a week before filing the 10-K, so much of the news is already
-# public. Chapter 19 treats evaluation properly; Part V returns to
-# this question with a real cross-section of firms.
+# luck. In addition, Boeing (like most firms) announces its results
+# in an earnings release before it files the 10-K, or at the latest
+# on the same day, so much of the news is already public. The book's
+# chapter on machine learning fundamentals treats evaluation
+# properly; its part on financial applications returns to this
+# question with a real cross-section of firms.

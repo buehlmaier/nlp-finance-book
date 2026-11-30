@@ -9,13 +9,13 @@ url = ('https://drive.google.com/uc?export=download'
        '&id=1iq2RUf8qGFEAk1g8wQntP3habOnR3fXF')
 DF = pd.read_csv(url)
 
-# Each row is one word. The sentiment categories are stored in the
+# Each row is one word. The eight categories are stored in the
 # columns 'Negative', 'Positive', 'Uncertainty', 'Litigious',
-# 'Strong_Modal', 'Weak_Modal', and 'Constraining'. The entries are
-# not zeros and ones: a word belongs to a category if the entry is
-# positive, and the entry is the year in which the word was added to
-# the category (a negative entry means the word was later removed).
-# This convention trips up many first-time users.
+# 'Strong_Modal', 'Weak_Modal', 'Constraining', and 'Complexity'. The
+# entries are not zeros and ones: a word belongs to a category if the
+# entry is positive, and the entry is the year in which the word was
+# added to the category (a negative entry means the word was later
+# removed). This convention trips up many first-time users.
 print(DF.columns.tolist())
 print(DF[['Word', 'Negative', 'Positive', 'Uncertainty']].head())
 

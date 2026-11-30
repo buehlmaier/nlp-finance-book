@@ -40,8 +40,8 @@ for w in movers:
 # context. Print a snippet around the first few occurrences of one
 # of the top movers in the crisis-year filing. We take the runner-up,
 # "adverse": the top mover, "loss", is routine accounting vocabulary
-# that appears hundreds of times even in calm years, while "adverse"
-# leads straight to the new risk-factor language.
+# that is frequent even in a calm year (see its 2018 rate above),
+# while "adverse" leads straight to the new risk-factor language.
 word = movers[1]
 print(f'\n"{word}" in the fiscal year {AFTER} filing:')
 # The \b word boundaries match the exact word only, consistent with
