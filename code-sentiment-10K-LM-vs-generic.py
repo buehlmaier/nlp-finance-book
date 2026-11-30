@@ -45,6 +45,8 @@ HIV4 = pd.read_csv(hiv4_file, low_memory=False)
 words = HIV4['Entry'].astype(str).str.split('#').str[0].str.lower()
 h4_neg = set(words[HIV4['Negativ'].notna()])
 h4_pos = set(words[HIV4['Positiv'].notna()])
+print(f'Harvard-IV: {len(h4_neg)} negative, '
+      f'{len(h4_pos)} positive words')
 
 # Count matched word occurrences and compute, for each dictionary,
 # the measures defined in the text: positive and negative shares, net
@@ -94,3 +96,9 @@ n_h4pos = sum(counts[w] for w in h4_pos & counts.keys())
 n_disputed_pos = sum(counts[w] for w in disputed_pos)
 print(f'{n_disputed_pos / n_h4pos:.0%} of Harvard-IV positive hits are '
       f'words the L-M dictionary does not consider positive.')
+
+# The most frequent of these disputed "positive" words.
+top_pos = sorted(disputed_pos, key=counts.get, reverse=True)[:5]
+print('\nTop Harvard-IV "positive" words that L-M does not count:')
+for w in top_pos:
+    print(f'{w:15}{counts[w]:6}')

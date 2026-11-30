@@ -1,7 +1,8 @@
 # When the monitoring table flags a year, the next step is to look
 # inside the filings: which words drove the jump in the negative
 # share, and in what context do they appear? Here we compare Boeing's
-# calm fiscal year 2018 with the crisis year 2020. Run
+# calm fiscal year 2018 with the crisis year 2020, and add fiscal
+# year 2024 to see which of these words have receded since. Run
 # code-sentiment-LM-dictionary.py and code-sentiment-10K-download.py
 # first.
 import re
@@ -11,26 +12,29 @@ from collections import Counter
 LM = pd.read_csv('data-LM-master-dictionary.csv')
 lm_neg = set(LM.loc[LM['Negative'] > 0, 'Word'].str.lower())
 
-BEFORE, AFTER = 2018, 2020
+BEFORE, AFTER, LATER = 2018, 2020, 2024
 
 # Count each negative word's occurrences per 10,000 words, so the
-# two filings are comparable despite their different lengths.
+# filings are comparable despite their different lengths.
 rate = {}
 text = {}
-for year in (BEFORE, AFTER):
+for year in (BEFORE, AFTER, LATER):
     with open(f'data-10K-BA-{year}.txt') as f:
         text[year] = f.read()
     tokens = re.findall('[a-z]+', text[year].lower())
     counts = Counter(t for t in tokens if t in lm_neg)
     rate[year] = {w: n / len(tokens) * 10000 for w, n in counts.items()}
 
-# The words whose rate increased the most.
+# The words whose rate increased the most between the calm and the
+# crisis year, together with their rate in the later year.
 movers = sorted(rate[AFTER],
                 key=lambda w: rate[AFTER][w] - rate[BEFORE].get(w, 0),
-                reverse=True)[:10]
-print(f'{"word":16}{BEFORE:>8}{AFTER:>8}   (per 10,000 words)')
+                reverse=True)[:15]
+print(f'{"word":16}{BEFORE:>8}{AFTER:>8}{LATER:>8}'
+      '   (per 10,000 words)')
 for w in movers:
-    print(f'{w:16}{rate[BEFORE].get(w, 0):8.1f}{rate[AFTER][w]:8.1f}')
+    print(f'{w:16}{rate[BEFORE].get(w, 0):8.1f}{rate[AFTER][w]:8.1f}'
+          f'{rate[LATER].get(w, 0):8.1f}')
 
 # A word count is only a pointer; to understand it, read the word in
 # context. Print a snippet around the first few occurrences of one
