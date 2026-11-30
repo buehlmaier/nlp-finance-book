@@ -19,7 +19,9 @@ BEFORE, AFTER, LATER = 2018, 2020, 2024
 rate = {}
 text = {}
 for year in (BEFORE, AFTER, LATER):
-    with open(f'data-10K-BA-{year}.txt') as f:
+    # The files are stored as UTF-8. We say so explicitly, as Python
+    # on Windows may assume another encoding.
+    with open(f'data-10K-BA-{year}.txt', encoding='utf-8') as f:
         text[year] = f.read()
     tokens = re.findall('[a-z]+', text[year].lower())
     counts = Counter(t for t in tokens if t in lm_neg)

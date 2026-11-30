@@ -8,7 +8,9 @@ import re
 import pandas as pd
 from collections import Counter
 
-with open('data-10K-BA-2025.txt') as f:
+# The file is stored as UTF-8. We say so explicitly, as Python on
+# Windows may assume another encoding.
+with open('data-10K-BA-2025.txt', encoding='utf-8') as f:
     text = f.read()
 
 # Tokenize the way Loughran and McDonald do: maximal strings of

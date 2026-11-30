@@ -16,7 +16,9 @@ lm_unc = set(LM.loc[LM['Uncertainty'] > 0, 'Word'].str.lower())
 rows = []
 for filename in sorted(glob.glob('data-10K-BA-*.txt')):
     fiscal_year = int(filename[-8:-4])
-    with open(filename) as f:
+    # The files are stored as UTF-8. We say so explicitly, as Python
+    # on Windows may assume another encoding.
+    with open(filename, encoding='utf-8') as f:
         tokens = re.findall('[a-z]+', f.read().lower())
     counts = Counter(tokens)
     N = len(tokens)
@@ -53,7 +55,7 @@ DF.to_csv('data-10K-BA-sentiment.csv')
 # negative words) that sit in sentences which already appeared, word
 # for word, in the previous year's filing.
 def sentences(filename):
-    with open(filename) as f:
+    with open(filename, encoding='utf-8') as f:
         text = re.sub(r'\d+', '#', f.read().lower())
     return [' '.join(s.split())
             for s in re.split(r'(?<=\.)\s', text)]

@@ -59,7 +59,10 @@ for report_date, filing_date, accession, document in tenks:
     text = BeautifulSoup(html, 'html.parser').get_text(separator=' ')
 
     filename = f'data-10K-BA-{fiscal_year}.txt'
-    with open(filename, 'w') as f:
+    # Save the text as UTF-8 on every system. The later scripts
+    # read it as UTF-8 too. We say so explicitly, as Python on
+    # Windows may assume another encoding.
+    with open(filename, 'w', encoding='utf-8') as f:
         f.write(text)
     print(f'{filename}: {len(text.split())} words')
 
