@@ -39,6 +39,10 @@ DF['d_neg'] = DF['neg_share'].diff()
 pd.set_option('display.float_format', '{:.4f}'.format)
 print(DF)
 
+# Reading the table: a jump in the negative or uncertainty share is a
+# reason to open the filing and read what changed. It does not prove
+# that the business has deteriorated.
+
 # Save the scores; the next script links them to stock returns.
 DF.to_csv('data-10K-BA-sentiment.csv')
 
@@ -73,7 +77,3 @@ for filename in sorted(glob.glob('data-10K-BA-*.txt')):
               f'{repeated_share(lm_unc, current, previous):14.2f}'
               f'{repeated_share(lm_neg, current, previous):11.2f}')
     previous = set(current)
-
-# Reading the table: a jump in the negative or uncertainty share is a
-# reason to open the filing and read what changed - it is a screening
-# signal, not by itself proof that fundamentals deteriorated.

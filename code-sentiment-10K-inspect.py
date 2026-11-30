@@ -36,12 +36,13 @@ for w in movers:
     print(f'{w:16}{rate[BEFORE].get(w, 0):8.1f}{rate[AFTER][w]:8.1f}'
           f'{rate[LATER].get(w, 0):8.1f}')
 
-# A word count is only a pointer; to understand it, read the word in
-# context. Print a snippet around the first few occurrences of one
-# of the top movers in the crisis-year filing. We take the runner-up,
-# "adverse": the top mover, "loss", is routine accounting vocabulary
-# that is frequent even in a calm year (see its 2018 rate above),
-# while "adverse" leads straight to the new risk-factor language.
+# A count cannot tell us what a word refers to. For that, read the
+# word where it appears in the filing. Print a snippet around the
+# first three occurrences of one of the top movers in the crisis-year
+# filing. We take the second word, "adverse": the first, "loss", is
+# ordinary accounting vocabulary that is frequent even in a calm year
+# (see its 2018 rate above), while "adverse" leads to warnings about
+# risks.
 word = movers[1]
 print(f'\n"{word}" in the fiscal year {AFTER} filing:')
 # The \b word boundaries match the exact word only, consistent with

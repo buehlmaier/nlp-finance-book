@@ -24,12 +24,12 @@ else:
                          end='2026-03-01', auto_adjust=True)['Close']
     prices.to_csv('data-prices-BA-SP500.csv')
 
-# The return over the five trading days after the filing became
-# public, minus the market return over the same window. Timing
-# matters: we enter at the first close STRICTLY AFTER the filing
-# date. A 10-K submitted after the market closes is not public at
-# that day's close, so with only the filing date available the next
-# trading day's close is the conservative entry point.
+# The return over five trading days after the filing became public,
+# minus the market return over the same days. Timing matters: the
+# window starts at the closing price of the first trading day AFTER
+# the filing date. We know the day of each filing but not the time,
+# and a 10-K submitted after the market closes was not yet public
+# when that day's closing price was set.
 def window_return(ticker, filing_date, days=5):
     p = prices[ticker].loc[prices.index > filing_date]
     return p.iloc[days] / p.iloc[0] - 1
@@ -41,15 +41,15 @@ DF['abnormal'] = DF['ret_5d'] - DF['mkt_5d']
 cols = ['fiscal_year', 'net_tone', 'd_neg', 'abnormal']
 print(DF[cols].to_string(index=False, float_format='{:.4f}'.format))
 
-# Is more negative 10-K language associated with lower announcement
-# returns? The change in the negative share (d_neg) is the natural
-# signal: levels of negativity are sticky, changes carry the news.
+# Is more negative 10-K language followed by lower returns? We look
+# at net tone and at the change in the negative share (d_neg), which
+# the chapter argues is more informative than the level.
 print('\nCorrelation with 5-day abnormal return:')
 print(DF[['net_tone', 'd_neg']].corrwith(DF['abnormal']))
 
-# Whatever the correlations above turn out to be: n = 10 annual
-# observations from a single firm cannot distinguish signal from
-# luck. In addition, Boeing (like most firms) announces its results
+# Whatever the correlations above turn out to be: with ten yearly
+# observations from a single firm, correlations of this size can
+# easily arise by chance. In addition, Boeing announces its results
 # in an earnings release before it files the 10-K, or at the latest
 # on the same day, so much of the news is already public. The book's
 # chapter on machine learning fundamentals treats evaluation
