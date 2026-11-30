@@ -17,10 +17,12 @@ print(common_texts) # Take a look at the documents. Output:
 
 # The input to Doc2Vec is a sequence of `TaggedDocument` objects.
 # Each such object holds two lists, the words of one document and
-# its tags. Here every document gets one tag, its number. WHY DO WE
-# NEED TAGS? Because doc2vec learns one vector per tag, in the same
-# way as word2vec learns one vector per word. The vector of a tag is
-# the vector of its document.
+# its tags. A tag is only a name for the document, not a class label
+# such as 'positive'. Here every document gets one tag, its number.
+# This is the usual case, although a document may carry several
+# tags. WHY DO WE NEED TAGS? Because doc2vec learns one vector per
+# tag, in the same way as word2vec learns one vector per word. The
+# vector of a tag is the vector of its document.
 documents = [TaggedDocument(doc, [i])
              for i, doc in enumerate(common_texts)]
 print(documents[0])
@@ -42,7 +44,8 @@ model = \
         epochs=1000)  # Number of passes over the documents.
 
 # Show the vector of a training document, here document 0. Its
-# length is as specified above in `vector_size`.
+# length is as specified above in `vector_size`. (The model also
+# learns word vectors, which are under `model.wv` as in word2vec.)
 print(model.dv[0])
 # Show the training documents most similar to document 0, each with
 # its cosine similarity. Our run gave documents 1, 4, 2 and 3 first
@@ -52,9 +55,10 @@ print(model.dv[0])
 print(model.dv.most_similar(0, topn=8))
 
 # Compute the vector for a new document that was not used in
-# training. Its numbers differ a little every time you run the
-# script, because gensim starts from a random vector that changes
-# with every start of Python.
+# training. This leaves the model as it is: the new document is not
+# added to it. The numbers of the vector differ a little every time
+# you run the script, because gensim starts from a random vector
+# that changes with every start of Python.
 vector = model.infer_vector(['system', 'response'])
 print(vector)
 # Show the training documents most similar to the new document. Our
