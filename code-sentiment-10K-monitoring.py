@@ -42,6 +42,38 @@ print(DF)
 # Save the scores; the next script links them to stock returns.
 DF.to_csv('data-10K-BA-sentiment.csv')
 
+# How much of this language is carried over from one filing to the
+# next? Split each filing into sentences and replace every number by
+# '#', so that a sentence also counts as repeated if only its figures
+# changed. Then compute the share of uncertainty words (and of
+# negative words) that sit in sentences which already appeared, word
+# for word, in the previous year's filing.
+def sentences(filename):
+    with open(filename) as f:
+        text = re.sub(r'\d+', '#', f.read().lower())
+    return [' '.join(s.split())
+            for s in re.split(r'(?<=\.)\s', text)]
+
+def repeated_share(words, current, previous):
+    total = repeated = 0
+    for s in current:
+        n = sum(t in words for t in re.findall('[a-z]+', s))
+        total += n
+        if s in previous:
+            repeated += n
+    return repeated / total
+
+print('\nShare of words in sentences repeated from the previous filing:')
+print('fiscal_year   uncertainty   negative')
+previous = None
+for filename in sorted(glob.glob('data-10K-BA-*.txt')):
+    current = sentences(filename)
+    if previous is not None:
+        print(f'{filename[-8:-4]:>11}'
+              f'{repeated_share(lm_unc, current, previous):14.2f}'
+              f'{repeated_share(lm_neg, current, previous):11.2f}')
+    previous = set(current)
+
 # Reading the table: a jump in the negative or uncertainty share is a
 # reason to open the filing and read what changed - it is a screening
 # signal, not by itself proof that fundamentals deteriorated.
