@@ -53,7 +53,7 @@ nb.feature_log_prob_[0]
 pred = nb.predict(count_test)
 
 # Test the accuracy of the predictions.
-metrics.accuracy_score(y_test, pred)
+print(metrics.accuracy_score(y_test, pred))
 # The confusion matrix shows correct and incorrect labels. On the
 # output array, the MAIN DIAGONAL shows the true scores, i.e. the
 # labels that have been CORRECTLY predicted. The TRUE LABELS
@@ -64,8 +64,11 @@ metrics.accuracy_score(y_test, pred)
 # entry in the second row, first column shows you the number of movie
 # reviews that are truly about sci-fi movies, but were incorrectly
 # classified by the naive Bayes model as reviews of action movies.
-metrics.\
-    confusion_matrix(
-        y_test,               # Actual labels.
-        pred,                 # Labels predicted by naive Bayes model.
-        labels=[0, 1, 2])     # Reorder the resulting matrix.
+print(metrics.confusion_matrix(
+    y_test,                   # Actual labels.
+    pred,                     # Labels predicted by naive Bayes model.
+    labels=[0, 1, 2]))        # Reorder the resulting matrix.
+# Precision, recall, and F1 score for each label. The "macro avg"
+# row is the plain average over the three labels.
+print(metrics.classification_report(
+    y_test, pred, target_names=data.target_names))
