@@ -38,7 +38,9 @@ class MySentences:            # This class instantiates an iterable.
 
     def __iter__(self):       # Here we define a generator function.
         for fname in sorted(glob.glob(self.pattern)):
-            with open(fname) as f:
+            # The files are stored as UTF-8. We say so explicitly,
+            # as Python on Windows may assume another encoding.
+            with open(fname, encoding='utf-8') as f:
                 text = f.read()
             # A sentence ends at a period followed by white space.
             for sentence in re.split(r'(?<=\.)\s', text):
@@ -66,7 +68,8 @@ model.train(
     epochs=model.epochs)
 
 # If you want to fine-tune the training, you can change some
-# parameters.
+# parameters. (Code written for gensim 3 uses the older names `size`
+# and `iter` for `vector_size` and `epochs`.)
 model = \
     Word2Vec(
         sentences,
@@ -90,10 +93,12 @@ print(model.wv.most_similar('max', topn=5))
 model.save('data-gensim-word2vec.model')
 new_model = Word2Vec.load('data-gensim-word2vec.model')
 # You can continue to train it with more sentences. Words the model
-# has not seen before (here 'tomorrow') are ignored. Gensim warns
-# that the learning rate `alpha` is higher than before: the first
-# training lowered it step by step, and now it starts from the top
-# again.
+# has not seen before (here 'tomorrow') are ignored. To add such
+# words, first call `new_model.build_vocab(more_sentences,
+# update=True)`. A new word is still left out if it occurs fewer
+# than `min_count` times in the new sentences. Gensim warns that the
+# learning rate `alpha` is higher than before: the first training
+# lowered it step by step, and now it starts from the top again.
 more_sentences = [['boeing', 'delivered', 'aircraft', 'tomorrow'],
                   ['airlines', 'order', 'more', 'aircraft']]
 new_model.train(
