@@ -21,6 +21,11 @@ prints or excerpts.
   listed below, which are committed so that the sentiment chapter runs
   without the downloads and reproduces the numbers printed in the
   book.
+- Pretrained models that a library fetches by itself are not saved in
+  this folder. The library keeps them in a folder of its own and
+  reuses them on later runs: gensim stores its word vectors in the
+  folder `gensim-data` in your home folder, and Hugging Face models go
+  into the Hugging Face cache folder.
 - Install the Python packages as they are introduced in the book
   (pandas, NLTK, gensim, scikit-learn, and so on), or install
   everything at once with
