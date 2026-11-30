@@ -74,7 +74,7 @@ model.most_similar(
     topn=1)
 # You can check which word does not match. Here the output might be
 # 'cereal'.
-model.doesnt_match("breakfast cereal dinner lunch";.split())
+model.doesnt_match("breakfast cereal dinner lunch".split())
 # You can also check the similarity between different words. Here the
 # output might be a number such as 0.74.
 model.similarity('woman', 'man')

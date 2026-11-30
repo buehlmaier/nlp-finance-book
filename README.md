@@ -4,21 +4,23 @@ Code and data accompanying *Text Analytics and Natural Language
 Processing in Finance: A Practical Guide with Python* by Matthias
 Buehlmaier (HKU Business School, The University of Hong Kong).
 
-The scripts here are identical to the listings printed in the book.
+The scripts here are the complete versions of the code that the book
+prints or excerpts.
 
 ## How to run the code
 
 - Run the scripts **from inside this folder**, in the order the book
   presents them. Some scripts read files that an earlier script in the
-  same chapter saves (for example, the sentiment-analysis scripts in
-  the 10-K chapter build on `code-sentiment-10K-download.py` and
-  `code-sentiment-LM-dictionary.py`).
+  same chapter saves (for example, the scripts of the sentiment
+  chapter build on `code-sentiment-LM-dictionary.py` and
+  `code-sentiment-10K-download.py`).
 - Every file a script downloads or creates has a name starting with
   `data-`. Most of these files are not part of the repository: the
   scripts recreate them, and once created they are reused, so each
-  download happens only once. The exception is the Boeing 10-K
-  snapshot listed below, which is committed so the sentiment chapter
-  runs without the EDGAR download.
+  download happens only once. The exceptions are the Boeing files
+  listed below, which are committed so that the sentiment chapter runs
+  without the downloads and reproduces the numbers printed in the
+  book.
 - Install the Python packages as they are introduced in the book
   (pandas, NLTK, gensim, scikit-learn, and so on), or install
   everything at once with
@@ -40,6 +42,7 @@ The scripts here are identical to the listings printed in the book.
 | `data-accounting-extract.csv` | Quarterly accounting data for the same companies (from their SEC filings), used in the pandas chapters |
 | `data-10K-BA-<year>.txt` | Boeing 10-K filings (fiscal years 2016-2025), text extracted from SEC EDGAR; a frozen snapshot of the sample behind the numbers printed in the sentiment chapter, so you can skip `code-sentiment-10K-download.py` |
 | `data-10K-BA-index.csv` | Filing dates and accession numbers for those 10-Ks, read by the returns script |
+| `data-prices-BA-SP500.csv` | Daily closing prices of Boeing and the S&P 500 (from Yahoo Finance), saved by `code-sentiment-returns.py`; frozen so the return numbers reproduce even if the data source revises its prices |
 
 ## Notes
 
