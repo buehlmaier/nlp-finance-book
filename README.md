@@ -35,7 +35,13 @@ prints or excerpts.
   ```
 
   `requirements.txt` pins the versions the scripts were verified
-  with; newer versions will usually work too.
+  with (under Python 3.13); newer versions will usually work too.
+  Run this command in a virtual environment or in a separate conda
+  environment, not in Anaconda's `base` environment, where it would
+  replace packages that conda manages. The book's appendix "Python
+  Installation" shows both ways. On a Mac with an Intel processor
+  the command stops with an error, because TensorFlow and PyTorch
+  are not published for these Macs in the pinned versions.
 - Two packages need models or data that you download once, in
   addition to installing the package. For spaCy:
 

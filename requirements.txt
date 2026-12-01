@@ -1,12 +1,16 @@
 # Python packages used by the book's code listings, pinned to the
-# versions the scripts were verified with (Python 3, Linux,
+# versions the scripts were verified with (Python 3.13, Linux,
 # November 2026). Newer versions will usually work too.
 #
 #   pip install -r requirements.txt
 #
-# Some scripts additionally download models or corpora on first run
-# (NLTK data, spaCy/Stanza models, Hugging Face models); each script
-# contains the relevant download line or instructions.
+# Use a virtual environment or a separate conda environment, not
+# Anaconda's base environment. The pinned TensorFlow and PyTorch
+# versions are not published for Macs with an Intel processor.
+#
+# Some scripts additionally need models or corpora (NLTK data,
+# spaCy/Stanza models, Hugging Face models); the README lists the
+# one-time downloads for spaCy and NLTK.
 afinn==0.1
 alpha-vantage==3.0.0
 beautifulsoup4==4.15.0
