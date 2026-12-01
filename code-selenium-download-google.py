@@ -42,6 +42,6 @@ driver.find_element(
 # that this only downloads the HTML of the website, not any CSS or
 # JavaScript. After you have downloaded the HTML, you can extract data
 # from it, e.g. using Beautiful Soup (shown elsewhere in this book).
-with open('data-google-page.html', 'w') as f:
+with open('data-google-page.html', 'w', encoding='utf-8') as f:
     f.write(driver.page_source)
     

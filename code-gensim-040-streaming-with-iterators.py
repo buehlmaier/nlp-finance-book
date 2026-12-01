@@ -15,8 +15,11 @@ def iter_documents(top_directory):
     """
     for root, dirs, files in os.walk(top_directory):
         for fname in filter(lambda fname: fname.endswith('.txt'), files):
-            # Read each `.txt` document as one big string.
-            document = open(os.path.join(root, fname)).read()
+            # Read each `.txt` document as one big string. The
+            # files are stored as UTF-8. We say so explicitly, as
+            # Python on Windows may assume another encoding.
+            path = os.path.join(root, fname)
+            document = open(path, encoding='utf-8').read()
             # Break document into utf8 tokens.
             yield gensim.utils.tokenize(document, lower = True, errors = 'ignore')
 

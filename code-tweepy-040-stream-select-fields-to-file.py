@@ -27,7 +27,8 @@ class MyStreamClient(tweepy.StreamingClient):
         # Clean up the tweet text (remove newlines for single-line output).
         clean_text = ' '.join(tweet.text.split())
         # Write the data to file. UTC time.
-        with open('data-streaming-tweets.txt', 'a') as f:
+        with open('data-streaming-tweets.txt', 'a',
+                  encoding='utf-8') as f:
             f.write(
                 f"{username} : {followers} : {tweet.created_at} : "
                 f"{clean_text}\n")

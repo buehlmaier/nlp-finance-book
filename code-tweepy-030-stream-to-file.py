@@ -8,7 +8,8 @@ exec(open('../code-API-key-tweepy.py').read())
 
 class MyStreamClient(tweepy.StreamingClient):
     def on_tweet(self, tweet):
-        with open('data-streaming-tweets.txt', 'a') as f:
+        with open('data-streaming-tweets.txt', 'a',
+                  encoding='utf-8') as f:
             # Write tweet data as JSON for easier parsing later.
             tweet_data = {
                 'id': tweet.id,
