@@ -15,12 +15,15 @@ prints or excerpts.
   chapter build on `code-sentiment-LM-dictionary.py` and
   `code-sentiment-10K-download.py`).
 - Every file a script downloads or creates has a name starting with
-  `data-`. Most of these files are not part of the repository: the
-  scripts recreate them, and once created they are reused, so each
-  download happens only once. The exceptions are the Boeing files
-  listed below, which are committed so that the sentiment chapter runs
-  without the downloads and reproduces the numbers printed in the
-  book.
+  `data-`. Most of these files are not part of the repository,
+  because the scripts recreate them. The exceptions are the Boeing
+  files listed below. They are committed so that you can skip the
+  downloads from SEC EDGAR and Yahoo Finance and still reproduce the
+  numbers printed in the book. If you do run
+  `code-sentiment-10K-download.py`, it replaces the Boeing 10-K files
+  and their index with a fresh download. The sentiment chapter also
+  needs the Loughran–McDonald dictionary, which is not part of the
+  repository (see the notes below).
 - Pretrained models that a library fetches by itself are not saved in
   this folder. The library keeps them in a folder of its own and
   reuses them on later runs: gensim stores its word vectors in the
@@ -63,10 +66,10 @@ prints or excerpts.
 
 | File | Description |
 | --- | --- |
-| `data-example-text-document.txt` | Short example document used in the tokenization chapter |
+| `data-example-text-document.txt` | Short example document used in the tokenization section of the chapter "Text Preprocessing" |
 | `data-gensim-mycorpus.txt` | Tiny example corpus (one document per line) used in the gensim streaming-corpus section |
-| `data-stock-market-extract.csv` | Daily stock market data for a few large technology stocks (from Yahoo Finance), used in the pandas chapters |
-| `data-accounting-extract.csv` | Quarterly accounting data for the same companies (from their SEC filings), used in the pandas chapters |
+| `data-stock-market-extract.csv` | Daily stock market data for a few large technology stocks (from Yahoo Finance), used in the appendix "Data Munging with Pandas" |
+| `data-accounting-extract.csv` | Quarterly accounting data for the same companies (from their SEC filings), used in the same appendix |
 | `data-10K-BA-<year>.txt` | Boeing 10-K filings (fiscal years 2016-2025), text extracted from SEC EDGAR; a frozen snapshot of the sample behind the numbers printed in the sentiment chapter, so you can skip `code-sentiment-10K-download.py`; the word2vec example trains on them too |
 | `data-10K-BA-index.csv` | Filing dates and accession numbers for those 10-Ks, read by the returns script |
 | `data-prices-BA-SP500.csv` | Daily closing prices of Boeing and the S&P 500 (from Yahoo Finance), saved by `code-sentiment-returns.py`; frozen so the return numbers reproduce even if the data source revises its prices |
@@ -78,11 +81,21 @@ prints or excerpts.
   If the download fails with a "quota exceeded" error, try again later
   or download the CSV manually from
   <https://sraf.nd.edu/loughranmcdonald-master-dictionary/> and save it
-  in this folder as `data-LM-master-dictionary.csv`; the scripts will
-  then use the saved copy. The dictionary is free for academic
-  research; see the SRAF page for its terms of use.
-- **API keys:** scripts that access external services (Alpha Vantage,
-  NewsData.io, OpenRouter, X/Twitter) read your personal API key from a
-  file *one level above* this folder (for example,
-  `../code-API-key-alphavantage.py`), so keys can never end up in the
-  repository by accident. The book explains how to create these files.
+  in this folder as `data-LM-master-dictionary.csv`; the other
+  sentiment scripts read this saved copy. The dictionary is free for
+  academic research; see the SRAF page for its terms of use.
+- **Wikipedia corpus:** `code-gensim-050-LSA.py` and
+  `code-gensim-060-LDA.py` read a corpus built from the English
+  Wikipedia, which is not part of the repository. They expect the
+  files `wiki_en_wordids.txt.bz2` and `wiki_en_tfidf.mm` in a folder
+  `data-wiki-en` *one level above* this folder. You build them
+  yourself with `gensim.scripts.make_wiki`; the book's chapters "Data
+  Sources" and "LSA and Topic Models in Gensim" say how.
+- **API keys:** the scripts for NewsData.io, OpenRouter and X/Twitter
+  read your personal API key from a file *one level above* this folder
+  (for example, `../code-API-key-tweepy.py`), so keys can never end up
+  in the repository by accident. You create these files yourself: the
+  book shows the X/Twitter file, and the comments at the top of the
+  NewsData.io and OpenRouter scripts say what goes into theirs. The
+  Alpha Vantage script is different: the key is written in the script
+  itself (`mykey = 'demo'`), so replace `demo` with your own key.
