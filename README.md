@@ -36,6 +36,22 @@ prints or excerpts.
 
   `requirements.txt` pins the versions the scripts were verified
   with; newer versions will usually work too.
+- Two packages need models or data that you download once, in
+  addition to installing the package. For spaCy:
+
+  ```
+  python -m spacy download en_core_web_sm
+  ```
+
+  For NLTK, in Python:
+
+  ```
+  import nltk
+  nltk.download('book')
+  nltk.download('punkt_tab')
+  nltk.download('averaged_perceptron_tagger_eng')
+  nltk.download('maxent_ne_chunker_tab')
+  ```
 
 ## Data files included in the repository
 
