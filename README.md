@@ -45,7 +45,7 @@ prints or excerpts.
 | `data-gensim-mycorpus.txt` | Tiny example corpus (one document per line) used in the gensim streaming-corpus section |
 | `data-stock-market-extract.csv` | Daily stock market data for a few large technology stocks (from Yahoo Finance), used in the pandas chapters |
 | `data-accounting-extract.csv` | Quarterly accounting data for the same companies (from their SEC filings), used in the pandas chapters |
-| `data-10K-BA-<year>.txt` | Boeing 10-K filings (fiscal years 2016-2025), text extracted from SEC EDGAR; a frozen snapshot of the sample behind the numbers printed in the sentiment chapter, so you can skip `code-sentiment-10K-download.py` |
+| `data-10K-BA-<year>.txt` | Boeing 10-K filings (fiscal years 2016-2025), text extracted from SEC EDGAR; a frozen snapshot of the sample behind the numbers printed in the sentiment chapter, so you can skip `code-sentiment-10K-download.py`; the word2vec example trains on them too |
 | `data-10K-BA-index.csv` | Filing dates and accession numbers for those 10-Ks, read by the returns script |
 | `data-prices-BA-SP500.csv` | Daily closing prices of Boeing and the S&P 500 (from Yahoo Finance), saved by `code-sentiment-returns.py`; frozen so the return numbers reproduce even if the data source revises its prices |
 
