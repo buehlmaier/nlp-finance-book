@@ -15,7 +15,7 @@ id2word = \
         '../data-wiki-en/wiki_en_wordids.txt.bz2')
 # Load the corpus iterable.
 mm = gensim.corpora.MmCorpus('../data-wiki-en/wiki_en_tfidf.mm')
-# Take a look basic information about the corpus.
+# Take a look at basic information about the corpus.
 print(mm)
 
 # Extract 100 LDA topics, using 1 pass and updating once every 1 chunk
@@ -40,7 +40,7 @@ lda = \
         update_every=0,
         passes=20)
 
-# A trained model can used be to transform new, unseen documents
+# A trained model can be used to transform new, unseen documents
 # (plain bag-of-words or tf-idf count vectors) into LDA topic
 # distributions. Here `doc_bow` would be a set of new documents.
 doc_lda = lda[doc_bow]
