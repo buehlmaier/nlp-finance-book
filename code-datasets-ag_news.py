@@ -10,7 +10,9 @@
 # `help(load_dataset)` after the import.
 from datasets import load_dataset
 
-dataset = load_dataset('ag_news')
+# A dataset on the Hub is named `owner/dataset`. The owner of AG
+# News is the account `fancyzhx`.
+dataset = load_dataset('fancyzhx/ag_news')
 print(dataset)
 
 # Access the first training example. You can see it has a text and an

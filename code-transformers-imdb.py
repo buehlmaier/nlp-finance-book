@@ -15,7 +15,7 @@ from datasets import load_dataset
 bert_model = 'distilbert-base-uncased'
 
 # Load the IMDb dataset.
-dataset = load_dataset('imdb')
+dataset = load_dataset('stanfordnlp/imdb')
 # Select the first few samples for training and testing. This is done
 # purely to speed up model training for demonstration. For production,
 # you would skip this step and use the whole dataset.

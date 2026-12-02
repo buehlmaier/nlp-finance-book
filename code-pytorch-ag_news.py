@@ -17,7 +17,7 @@ from datasets import load_dataset
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 # Load the AG News dataset.
-dataset = load_dataset('ag_news')
+dataset = load_dataset('fancyzhx/ag_news')
 
 # Instantiate the tokenizer and tokenize the dataset. For development
 # (to minimize training time), you could add `.select(range(1000))`
