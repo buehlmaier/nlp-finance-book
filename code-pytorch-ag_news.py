@@ -20,8 +20,10 @@ device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 dataset = load_dataset('fancyzhx/ag_news')
 
 # Instantiate the tokenizer and tokenize the dataset. For development
-# (to minimize training time), you could add `.select(range(1000))`
-# before `.map` to use only the beginning of each split.
+# (to minimize training time), you could first keep only the
+# beginning of each split, for example with
+# `dataset['train'] = dataset['train'].select(range(1000))`
+# and the same for 'test'.
 tokenizer = AutoTokenizer.from_pretrained('distilbert-base-uncased')
 def tokenize_function(example):
     return \
