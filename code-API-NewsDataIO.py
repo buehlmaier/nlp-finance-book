@@ -15,9 +15,9 @@ with open('../code-API-key-newsdataio.txt', 'r') as f:
 response = \
     requests.get(
         f'https://newsdata.io/api/1/latest?apikey={API_KEY}')
-# sort_keys=True` `sorts the JSON keys alphabetically (e.g.,
-# "article_id" before "category", and top-level like "nextPage" before
-# "results").
+# `sort_keys=True` sorts the JSON keys alphabetically (e.g.,
+# "article_id" before "category", and at the top level "nextPage"
+# before "results").
 print(
     json.dumps(
         response.json(),
