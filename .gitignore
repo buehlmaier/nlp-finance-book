@@ -36,3 +36,8 @@ data-*
 # level above this folder (../code-API-key-*), but ignore them here
 # too in case a copy ends up inside the repo.
 code-API-key-*
+
+# A Wikipedia dump file is far too large for the repository. Readers
+# download it themselves (see README); ignore it here in case a copy
+# ends up inside the repo.
+enwiki-*
