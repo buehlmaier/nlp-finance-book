@@ -16,11 +16,16 @@ bert_model = 'distilbert-base-uncased'
 
 # Load the IMDb dataset.
 dataset = load_dataset('stanfordnlp/imdb')
-# Select the first few samples for training and testing. This is done
-# purely to speed up model training for demonstration. For production,
-# you would skip this step and use the whole dataset.
-dataset['train'] = dataset['train'].select(range(1000))
-dataset['test'] = dataset['test'].select(range(200))
+# Select a few samples for training and testing. This is done purely
+# to speed up model training for demonstration. For production, you
+# would skip this step and use the whole dataset. We shuffle first
+# because each split is sorted by label: its first 12,500 reviews
+# are all negative, so the first few samples would all have the
+# same label.
+dataset['train'] = \
+    dataset['train'].shuffle(seed=42).select(range(1000))
+dataset['test'] = \
+    dataset['test'].shuffle(seed=42).select(range(200))
 
 # Instantiate the tokenizer from `transformers` using the vocabulary
 # of a pretrained BERT model. 
@@ -51,7 +56,7 @@ tokenized_datasets = \
     tokenized_datasets.\
     rename_column(
         'label',
-        'labels')   # Necessary for comatibility with `Trainer` class.
+        'labels')   # Necessary for compatibility with `Trainer`.
 tokenized_datasets.\
     set_format(
         'torch',
