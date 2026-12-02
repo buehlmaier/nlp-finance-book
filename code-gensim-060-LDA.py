@@ -1,6 +1,7 @@
 # This script illustrates how to use latent Dirichlet allocation (LDA)
-# using the Gensim package. The data is a random extract from the
-# English Wikipedia.
+# using the Gensim package. The data is the first piece of the
+# English Wikipedia dump. The chapter "Data Sources" of the book
+# explains how to download and convert it.
 
 import logging, gensim
 logging.basicConfig(

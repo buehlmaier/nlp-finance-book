@@ -89,8 +89,19 @@ prints or excerpts.
   Wikipedia, which is not part of the repository. They expect the
   files `wiki_en_wordids.txt.bz2` and `wiki_en_tfidf.mm` in a folder
   `data-wiki-en` *one level above* this folder. You build them
-  yourself with `gensim.scripts.make_wiki`; the book's chapters "Data
-  Sources" and "LSA and Topic Models in Gensim" say how.
+  yourself, and the first piece of the Wikipedia dump is enough
+  (about 300 MB in late 2026, a few minutes to convert). On
+  <https://dumps.wikimedia.org/enwiki/latest/>, download the file
+  whose name starts with `enwiki-latest-pages-articles1.xml-p`.
+  Create the folder `data-wiki-en`, then run this command in the
+  folder with the scripts, with the name of your file in place of
+  `FILE`:
+
+  ```
+  python -m gensim.scripts.make_wiki FILE ../data-wiki-en/wiki_en
+  ```
+
+  The book's chapter "Data Sources" has the details.
 - **API keys:** the scripts for NewsData.io, OpenRouter and X/Twitter
   read your personal API key from a file *one level above* this folder
   (for example, `../code-API-key-tweepy.py`), so keys can never end up
