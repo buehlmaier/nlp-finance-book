@@ -1,19 +1,21 @@
 # This script illustrates downloading financial data from
 # AlphaVantage.
 
-# Your AlphaVantage key. In order to download the data, you can get a
-# key directly from the AlphaVantage website for free. If you would
-# like to save your API key in a text file (e.g. for several of your
-# scripts to use), you can read it as follows:
-# exec(open('../code-API-key-alphavantage.py').read())
+# Your AlphaVantage key. In order to download the data, you can get
+# a key directly from the AlphaVantage website for free. The key
+# 'demo' only works for the first part of this script (the part that
+# uses just Pandas).
 mykey = 'demo'
+# If you would like to save your API key in a text file (e.g. for
+# several of your scripts to use), you can read it as follows:
+# exec(open('../code-API-key-alphavantage.py').read())
 
-# Specify the stock ticker here. You can also use stock indices,
-# e.g. IXIC (Nasdaq Composite), DJI (Dow Jones Industrial Average),
-# INX (S&P 500) etc. You can also get data from stock markets around
-# the world. For example, 'NSE:TITAN' gets the stock value of TITAN
-# from the Indian Exchange NSE, or 'AI.PA' is for Air Liquide at the
-# Paris stock exchange (PA).
+# Specify the stock ticker here. You can also get data from stock
+# markets around the world. For example, 'TITAN.BSE' is Titan at
+# the Bombay Stock Exchange (BSE) and 'AI.PA' is Air Liquide at the
+# Paris stock exchange (PA). Stock index tickers (e.g. DJI or INX)
+# return no data. Use a fund that tracks the index instead, e.g.
+# 'SPY' for the S&P 500.
 myticker = 'MSFT'
 
 import matplotlib.pyplot as plt
@@ -24,7 +26,7 @@ import pandas as pd
 df = \
     pd.read_csv(
         'https://www.alphavantage.co/query?' + \
-        'function=TIME_SERIES_DAILY_ADJUSTED&' +\
+        'function=TIME_SERIES_DAILY&' +\
         'symbol=' + myticker + \
         '&apikey=' + mykey + \
         '&datatype=csv')
@@ -35,14 +37,14 @@ df.head()
 df.sort_values(by='timestamp', inplace=True) # Sort by `timestamp`.
 df.reset_index(drop=True, inplace=True) # Reset the index to 0,1,2,3...
 df.timestamp = pd.to_datetime(df.timestamp).dt.date # Convert to datetime and discard time.
-# Plot the stock price, adjusted for dividends and stock splits.
-df.plot(x='timestamp', y='adjusted_close')
+# Plot the closing price (the free tier has no adjusted close).
+df.plot(x='timestamp', y='close')
 plt.title(myticker + ' Stock Price')
 plt.show()
 
 # Calculate stock return.
-df['L_close'] = df.adjusted_close.shift() # Lag the closing price.
-df['RET'] = df.adjusted_close / df.L_close - 1 # Calculate stock index return.
+df['L_close'] = df.close.shift() # Lag the closing price.
+df['RET'] = df.close / df.L_close - 1 # Calculate stock index return.
 df.dropna(inplace=True)        # Drop missing data.
 df.reset_index(drop=True, inplace=True) # Reset the index to 0,1,2,3...
 
@@ -55,6 +57,7 @@ df[df.q_RET == 2].RET.mean()    # Mean return of high quantile.
 
 
 from pprint import pprint       # For pretty printing.
+import time
 # Here we import a bunch of things from the `alpha_vantage`
 # package. Depending on what you want to download, you just need some
 # of these imports.
@@ -68,25 +71,27 @@ from alpha_vantage.foreignexchange import ForeignExchange
 # the time it is better to ask for a Pandas DataFrame as we do in the
 # remaining examples.
 ts = TimeSeries(key=mykey)      # In JSON by default.
-data, meta_data = ts.get_daily_adjusted(symbol=myticker)
+data, meta_data = ts.get_daily(symbol=myticker)
 pprint(data)
+time.sleep(1)       # A free key allows only one request per second.
 
 # Here we request a Pandas DataFrame, which often is more convenient
 # to work with.
 ts = TimeSeries(key=mykey, output_format='pandas')
 # Get object with data and another with the call's metadata. By
-# default, it just returns a subset of the data. If you want the whole
-# dataset, use `outputsize='full'` as an additional function argument.
-data, meta_data = ts.get_daily_adjusted(symbol=myticker)
+# default, it just returns the last 100 trading days. The whole
+# history (`outputsize='full'`) needs a paid key.
+data, meta_data = ts.get_daily(symbol=myticker)
 # Plot the data.
-data['5. adjusted close'].plot()
+data['4. close'].plot()
 plt.title('Times Series for ' + myticker)
 plt.show()
 
 # Example of technical analysis: Bollinger Bands.
 ti = TechIndicators(key=mykey, output_format='pandas')
 data, meta_data = ti.get_bbands(symbol=myticker, time_period=20)
-data.tail(252).plot()           # Plot last year only.
+# Newest rows come first: the first 252 rows are the last year.
+data.head(252).plot()
 plt.title('BBbands indicator for ' + myticker)
 plt.show()
 
@@ -98,9 +103,9 @@ data, meta_data = \
         symbol='BTC',
         market='EUR')
 data['4. close'].plot(logy=True)
-plt.tight_layout()
 plt.title('Daily Value for Bitcoin (BTC) in EUR')
 plt.grid()
+plt.tight_layout()
 plt.show()
 
 # Foreign exchange data is only available as JSON format (not in CSV
