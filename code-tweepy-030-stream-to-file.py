@@ -1,5 +1,6 @@
 # This script listens to a keyword (e.g. 'python' in the example
-# below) and writes the whole X stream to a file.
+# below). For each matching tweet it writes four fields to a file:
+# ID, text, author ID, and time.
 import tweepy
 import json
 
@@ -7,6 +8,8 @@ import json
 exec(open('../code-API-key-tweepy.py').read())
 
 class MyStreamClient(tweepy.StreamingClient):
+    count = 0  # Number of tweets received so far.
+
     def on_tweet(self, tweet):
         with open('data-streaming-tweets.txt', 'a',
                   encoding='utf-8') as f:
@@ -18,6 +21,11 @@ class MyStreamClient(tweepy.StreamingClient):
                 'created_at': str(tweet.created_at) if tweet.created_at else None
             }
             f.write(json.dumps(tweet_data) + '\n\n')
+        # Stop after 100 tweets. Without this, the stream runs
+        # until you interrupt the script.
+        self.count += 1
+        if self.count >= 100:
+            self.disconnect()
 
     def on_errors(self, errors):
         print(f"Error: {errors}")

@@ -1,8 +1,8 @@
 # X API v2 allows access to a user's recent tweets via the user
-# timeline endpoint. This method retrieves up to ~3,200 of a user's
-# most recent tweets, regardless of access level. For a user's full
-# tweet history, you need Academic Research access and must use
-# search_all_tweets with a query like 'from:username'.
+# timeline endpoint. This method retrieves at most the 3,200 most
+# recent tweets of a user. For older tweets, use full-archive
+# search instead: search_all_tweets with a query like
+# 'from:username'.
 import tweepy
 import csv
 
@@ -24,12 +24,12 @@ if not user.data:
     exit()
 user_id = user.data.id
 
-# Initialize a list to hold all the tweets.
+# Initialize a list to hold the tweets.
 alltweets = []
 
 # Use a Paginator to automatically handle pagination.
 # max_results can be up to 100 per request for user tweets.
-# Note: This retrieves up to ~3,200 recent tweets (API limitation).
+# Note: This retrieves at most 3,200 recent tweets (API limit).
 for tweet in tweepy.Paginator(
         client.get_users_tweets,
         id=user_id,

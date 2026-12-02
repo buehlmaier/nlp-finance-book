@@ -10,6 +10,8 @@ exec(open('../code-API-key-tweepy.py').read())
 # `tweepy.StreamingClient` base class. It writes specific data fields
 # from the X stream to a file.
 class MyStreamClient(tweepy.StreamingClient):
+    count = 0  # Number of tweets received so far.
+
     def on_response(self, response):
         # Use on_response to access both tweet and includes (user data).
         tweet = response.data
@@ -32,6 +34,11 @@ class MyStreamClient(tweepy.StreamingClient):
             f.write(
                 f"{username} : {followers} : {tweet.created_at} : "
                 f"{clean_text}\n")
+        # Stop after 100 tweets. Without this, the stream runs
+        # until you interrupt the script.
+        self.count += 1
+        if self.count >= 100:
+            self.disconnect()
 
     def on_errors(self, errors):
         print(f"Error: {errors}")
