@@ -43,5 +43,9 @@ lda = \
 
 # A trained model can be used to transform new, unseen documents
 # (plain bag-of-words or tf-idf count vectors) into LDA topic
-# distributions. Here `doc_bow` would be a set of new documents.
+# distributions. As an example we take the first article of the
+# corpus. With your own documents, `doc_bow` would hold their
+# vectors.
+doc_bow = mm[0]
 doc_lda = lda[doc_bow]
+print(doc_lda)
