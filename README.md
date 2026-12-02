@@ -99,3 +99,7 @@ prints or excerpts.
   NewsData.io and OpenRouter scripts say what goes into theirs. The
   Alpha Vantage script is different: the key is written in the script
   itself (`mykey = 'demo'`), so replace `demo` with your own key.
+- **Local language model:** `code-API-Ollama.py` talks to a program on
+  your own computer, not to a website. Install Ollama from
+  <https://ollama.com/>, keep it running, and download the model once
+  with `ollama pull llama3.2` (about 2 GB).
