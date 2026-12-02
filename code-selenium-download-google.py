@@ -24,7 +24,7 @@ driver.get('https://www.google.com')
 e = \
     driver.find_element(
         By.XPATH,
-        '/html/body/div[2]/div[4]/form/div[1]/div[1]/div[1]/div[1]/div[3]/textarea')
+        '/html/body/div[2]/div[4]/form/div[1]/div/div[1]/div[2]/div[2]/textarea')
 e.send_keys('NLP trends')       # Enter search string into Google.
 e.send_keys(Keys.ENTER)         # Hit the "Enter" key (in browser).
 
