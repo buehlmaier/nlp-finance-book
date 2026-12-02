@@ -60,7 +60,6 @@ from pprint import pprint       # For pretty printing.
 # of these imports.
 from alpha_vantage.timeseries import TimeSeries
 from alpha_vantage.techindicators import TechIndicators
-from alpha_vantage.sectorperformance import SectorPerformances
 from alpha_vantage.cryptocurrencies import CryptoCurrencies
 from alpha_vantage.foreignexchange import ForeignExchange
 
@@ -91,25 +90,16 @@ data.tail(252).plot()           # Plot last year only.
 plt.title('BBbands indicator for ' + myticker)
 plt.show()
 
-# Sector performance.
-sp = SectorPerformances(key=mykey, output_format='pandas')
-data, meta_data = sp.get_sector()
-data['Rank G: Year Performance'].plot(kind='bar')
-plt.title('Sector Performance (Year)')
-plt.tight_layout()
-plt.grid()
-plt.show()
-
 # Crypto currencies.
 cc = CryptoCurrencies(key=mykey, output_format='pandas')
 data, meta_data = \
     cc.\
     get_digital_currency_daily(
         symbol='BTC',
-        market='CNY')
-data['4b. close (USD)'].plot(logy=True)
+        market='EUR')
+data['4. close'].plot(logy=True)
 plt.tight_layout()
-plt.title('Daily Value for Bitcoin (BTC)')
+plt.title('Daily Value for Bitcoin (BTC) in EUR')
 plt.grid()
 plt.show()
 
