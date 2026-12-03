@@ -102,12 +102,11 @@ prints or excerpts.
   ```
 
   The book's chapter "Data Sources" has the details.
-- **API keys:** the scripts for NewsData.io, OpenRouter and X/Twitter
-  read your personal API key from a file *one level above* this folder
-  (for example, `../code-API-key-tweepy.py`), so keys can never end up
+- **API keys:** the scripts for NewsData.io and OpenRouter read your
+  personal API key from a file *one level above* this folder (for
+  example, `../code-API-key-newsdataio.txt`), so keys can never end up
   in the repository by accident. You create these files yourself: the
-  book shows the X/Twitter file, and the comments at the top of the
-  NewsData.io and OpenRouter scripts say what goes into theirs. The
+  comments at the top of the two scripts say what goes into them. The
   Alpha Vantage script is different: the key is written in the script
   itself (`mykey = 'demo'`), so replace `demo` with your own key.
 - **Local language model:** `code-API-Ollama.py` talks to a program on
