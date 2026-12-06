@@ -19,7 +19,9 @@ r.headers['content-type']
 r.encoding
 print(r.text)                   # `print` gives nicer output for HTML.
 r.text.encode('utf-8')          # Use specific encoding.
-r.json()            # Doesn't work in this example since no JSON data.
+# The next line is commented out because it raises an error: the
+# response is an HTML page, and `r.json()` only works on JSON data.
+# r.json()
 # Finally we write the response content to file.
 with open('data-wikipedia-NLP.html', mode='wb') as fd:
     fd.write(r.content)

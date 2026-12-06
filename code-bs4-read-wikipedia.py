@@ -33,7 +33,9 @@ s.title.string
 s.title.parent.name
 s.p               # First 'p' tag.
 s.p.get_text()
-s.p['class']      # In our example, there's no 'class' HTML attribute.
+# The next line is commented out because it raises a `KeyError`: in
+# our example, the first 'p' tag has no 'class' HTML attribute.
+# s.p['class']
 s.header['class']
 s.a               # First 'a' tag.
 
