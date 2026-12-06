@@ -9,7 +9,8 @@ r = \
         'https://en.wikipedia.org/wiki/Natural_language_processing',
         headers={
             'User-Agent':
-            'MyNLPFetcher/1.0 (https://example.com/myproject; myemail@example.com)'},
+            'MyNLPFetcher/1.0 (https://example.com/myproject; '
+            'myemail@example.com)'},
         timeout=3)
 # The following code block is strictly speaking not necessary, but it
 # helps you to better understand the response you got.
