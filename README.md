@@ -107,8 +107,11 @@ prints or excerpts.
   example, `../code-API-key-newsdataio.txt`), so keys can never end up
   in the repository by accident. You create these files yourself: the
   comments at the top of the two scripts say what goes into them. The
-  Alpha Vantage script is different: the key is written in the script
-  itself (`mykey = 'demo'`), so replace `demo` with your own key.
+  Alpha Vantage script runs with the key `demo` written in the script
+  (`mykey = 'demo'`), which only works for its first part. Replace
+  `demo` with your own key, or put the key into
+  `../code-API-key-alphavantage.txt` and uncomment the two lines that
+  read it, near the top of the script.
 - **Local language model:** `code-API-Ollama.py` talks to a program on
   your own computer, not to a website. Install Ollama from
   <https://ollama.com/>, keep it running, and download the model once
