@@ -8,7 +8,8 @@
 mykey = 'demo'
 # If you would like to save your API key in a text file (e.g. for
 # several of your scripts to use), you can read it as follows:
-# exec(open('../code-API-key-alphavantage.py').read())
+# with open('../code-API-key-alphavantage.txt', 'r') as f:
+#     mykey = f.read().strip()
 
 # Specify the stock ticker here. You can also get data from stock
 # markets around the world. For example, 'TITAN.BSE' is Titan at
