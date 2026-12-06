@@ -41,8 +41,8 @@ s.a               # First 'a' tag.
 
 # With the `find` and `find_all` methods you can dive deeper into the
 # HTML and have more control over what you extract. The difference
-# between `find` and the `find_all` is that the former only finds the
-# FIRST child of this tag matching the given criterial, while the
+# between `find` and `find_all` is that the former only finds the
+# FIRST child of this tag matching the given criteria, while the
 # latter gets ALL of them.
 # 
 # We start with a demonstration of `find`. HTML tags may have
@@ -68,7 +68,7 @@ atags[3].get('href') # Get the actual `href` attribute (i.e. the URL).
 # If we want to get all `href` attributes, we loop over all `a` tags.
 {tag.get('href') for tag in s.find_all('a')}
 
-# Find all tags whose names start with the letter 'b' (in this case
+# Find all tags whose names start with the letter 'b' (for example
 # 'body', 'b', and 'br').
 {tag.name for tag in s.find_all(re.compile('^b'))}
 
