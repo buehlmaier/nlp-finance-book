@@ -13,11 +13,12 @@ from collections import Counter
 with open('data-10K-BA-2025.txt', encoding='utf-8') as f:
     text = f.read()
 
-# Tokenize the way Loughran and McDonald do: maximal strings of
-# letters, lowercased. Note what we deliberately do NOT do here: no
-# stopword removal, no stemming. For dictionary-based sentiment the
-# dictionary itself decides which words matter, and stemming would
-# destroy the match between document words and dictionary words.
+# Tokenize the way Loughran and McDonald do: lowercase the text and
+# take every unbroken run of letters as one token. Note what we
+# deliberately do NOT do here: no stop word removal, no stemming.
+# For dictionary-based sentiment the dictionary itself decides which
+# words matter, and stemming would destroy the match between
+# document words and dictionary words.
 tokens = re.findall('[a-z]+', text.lower())
 counts = Counter(tokens)
 N = len(tokens)
