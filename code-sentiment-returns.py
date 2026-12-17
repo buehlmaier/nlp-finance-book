@@ -48,10 +48,11 @@ print('\nCorrelation with 5-day abnormal return:')
 print(DF[['net_tone', 'd_neg']].corrwith(DF['abnormal']))
 
 # Whatever the correlations above turn out to be: with ten yearly
-# observations from a single firm, correlations of this size can
-# easily arise by chance. In addition, Boeing announces its results
-# in an earnings release before it files the 10-K, or at the latest
-# on the same day, so much of the news is already public. The book's
-# chapter on machine learning fundamentals treats evaluation
-# properly; its part on financial applications returns to this
-# question with a real cross-section of firms.
+# observations from a single firm (nine for d_neg, which has no value
+# for the first filing), correlations of this size can easily arise
+# by chance. In addition, Boeing announces its results in an earnings
+# release before it files the 10-K, or at the latest on the same day,
+# so much of the news is already public. The book's chapter on
+# machine learning fundamentals treats evaluation properly; its part
+# on financial applications returns to this question with a real
+# cross-section of firms.
