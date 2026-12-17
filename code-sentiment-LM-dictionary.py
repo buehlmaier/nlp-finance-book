@@ -15,7 +15,7 @@ DF = pd.read_csv(url)
 # entries are not zeros and ones: a word belongs to a category if the
 # entry is positive, and the entry is the year in which the word was
 # added to the category (a negative entry means the word was later
-# removed). This convention trips up many first-time users.
+# removed). This convention is easy to overlook.
 print(DF.columns.tolist())
 print(DF[['Word', 'Negative', 'Positive', 'Uncertainty']].head())
 

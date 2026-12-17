@@ -17,7 +17,7 @@ filings = requests.get(url, headers=HEADERS).json()
 
 # The 'recent' block contains parallel lists: one entry per filing.
 # Gotcha: a frequent filer like Boeing has thousands of filings, so
-# 'recent' only reaches a few years back; the rest of the history is
+# 'recent' holds only the newest ones; the rest of the history is
 # split into additional JSON files listed under 'files'. We fetch
 # those too, so our sample reaches back far enough.
 blocks = [filings['filings']['recent']]
