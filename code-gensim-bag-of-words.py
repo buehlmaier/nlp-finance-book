@@ -43,7 +43,7 @@ d.doc2bow(cp[2])
 # So all we are really doing here is counting words.
 cp = [d.doc2bow(doc) for doc in cp]
 # This gensim corpus can now be saved, updated, and reused using tools
-# from gensim. The dictionary can also be saved and updaed as well,
+# from gensim. The dictionary can also be saved and updated as well,
 # e.g. if we need to add more words later on.
 
 # Print the first three token IDs and their frequency counts from the
