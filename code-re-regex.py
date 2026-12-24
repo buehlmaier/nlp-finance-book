@@ -17,7 +17,7 @@ re.match(r'bc', 'abcdef')        # Match starting at beginning of string.
 re.match(r'\w+', 'Hello world!') # Match a word.
 re.match(r'[a-z0-9 ]+', 'lowercase and nums like 8, but no commas.')
 
-re.search(r'cde', 'abcdef') # Fill also match in the middle of string.
+re.search(r'cde', 'abcdef') # Will also match in the middle of string.
 m = re.search(r'coconuts', 'I love coconuts.')
 print(m.start(), m.end())       # Print start and end indices.
 # Find square bracket containing a word (but no space or anything else).
@@ -35,3 +35,11 @@ re.findall(r'\d+|[A-Za-z]+', 'Hello, there are 30 cats!')
 # strings (if one group) or a list of tuples (if multiple groups).
 re.findall(r'\w+(abc\d+)=\s+', 'hello_abc7= abc8= hello_abc9=')
 re.findall(r'(\w+)=(\d+)', 'The option has price=7 and strike=30.')
+
+# Word boundary `\b`: match a whole word only.
+text = 'The cost rose. Higher costs are costly.'
+re.findall(r'cost', text)      # Also in 'costs' and 'costly'.
+re.findall(r'\bcost\b', text)  # Only the word 'cost'.
+re.findall('\bcost\b', text)   # No `r`: backspace, finds nothing.
+# A hyphen is not a word character, so this finds 'cost' as well.
+re.findall(r'\bcost\b', 'A low-cost airline.')
