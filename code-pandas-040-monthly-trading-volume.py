@@ -24,7 +24,11 @@ print(newdf)
 # need from the original `df` DataFrame, group it by ticker and month,
 # and sum up the (monthly) volume.
 mvol = df[['TICKER', 'date', 'VOL']]
-mvol = mvol.groupby(['TICKER', pd.Grouper(key='date', freq='ME')]).sum().reset_index()
+mvol = \
+    mvol.\
+    groupby(['TICKER', pd.Grouper(key='date', freq='ME')]).\
+    sum().\
+    reset_index()
 mvol.rename(columns={'VOL': 'MVOL'}, inplace=True) # Rename column.
 
 # Take a look at the data. You can see that here we have ONE
@@ -50,7 +54,9 @@ mvol['mdate'] = mvol.mdate.astype(str)
 # following merge to have a small result we can actually look at and
 # inspect.
 df = df.query("TICKER == 'AAPL' & date >= '2014-12-20' & date <= '2015-01-15'")
-mvol = mvol[(mvol.TICKER == 'AAPL') & (mvol.mdate >= '2014-11') & (mvol.mdate <= '2015-02')]
+mvol = mvol[(mvol.TICKER == 'AAPL') &
+            (mvol.mdate >= '2014-11') &
+            (mvol.mdate <= '2015-02')]
 
 # Next we merge both DataFrames together using the ticker symbol
 # (`TICKER`) and a column representing the year-month (`mdate`). Here

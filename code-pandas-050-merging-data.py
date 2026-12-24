@@ -146,7 +146,8 @@ df2 = \
         'GROUP BY stock.TICKER, stock.date')
 df2['date'] = pd.to_datetime(df2['date'])
 df2['datadate'] = pd.to_datetime(df2['datadate'])
-df2.drop(['MAX(acct.datadate)', 'datadate2'], axis=1, inplace=True) # Remove columns.
+# Remove columns.
+df2.drop(['MAX(acct.datadate)', 'datadate2'], axis=1, inplace=True)
 df2 = df2.sort_values(by=['TICKER', 'date']).reset_index(drop=True) # Cosmetics.
 
 # Inspect the data. It should be same as with `df1`.

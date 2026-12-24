@@ -9,8 +9,8 @@ ta_sentence[:3]
 # ORGANIZATION, etc.
 nltk.ne_chunk(ta_sentence)
 # Extract stems of the tree with 'NE' tags, i.e. we're getting all the
-# named entities.
-ner_sentence = nltk.ne_chunk(ta_sentence, binary=True) # Tags named entities as "NE" only.
+# named entities. `binary=True` tags named entities as "NE" only.
+ner_sentence = nltk.ne_chunk(ta_sentence, binary=True)
 for chunk in ner_sentence:
     if hasattr(chunk, 'label') and chunk.label() == 'NE':
         print(chunk)
@@ -23,8 +23,11 @@ article = '''I like riding the MTR.
 sentences = nltk.sent_tokenize(article)
 token_sentences = [nltk.word_tokenize(sent) for sent in sentences]
 pos_sentences = [nltk.pos_tag(sent) for sent in token_sentences]
-# chunked_sentences = [nltk.ne_chunk(sent, binary=True) for sent in pos_sentences] # Using list compr.
-chunked_sentences = nltk.ne_chunk_sents(pos_sentences, binary=True) # Using a generator.
+# Using a list comprehension:
+# chunked_sentences = [nltk.ne_chunk(sent, binary=True)
+#                      for sent in pos_sentences]
+# Using a generator:
+chunked_sentences = nltk.ne_chunk_sents(pos_sentences, binary=True)
 for sent in chunked_sentences:
     for chunk in sent:
         if hasattr(chunk, 'label') and chunk.label() == 'NE':

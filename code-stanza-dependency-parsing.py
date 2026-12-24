@@ -12,4 +12,5 @@ for sent in doc.sentences:
         head = dep[0]
         relation = dep[1]
         dependent = dep[2]
-        print(f'{dependent.text} ({head.id}-{dependent.id}) -> {relation} ({head.text}-{relation})')
+        print(f'{dependent.text} ({head.id}-{dependent.id})'
+              f' -> {relation} ({head.text}-{relation})')

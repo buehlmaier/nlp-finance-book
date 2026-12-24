@@ -37,7 +37,8 @@ df = \
 df.head()
 df.sort_values(by='timestamp', inplace=True) # Sort by `timestamp`.
 df.reset_index(drop=True, inplace=True) # Reset the index to 0,1,2,3...
-df.timestamp = pd.to_datetime(df.timestamp).dt.date # Convert to datetime and discard time.
+# Convert to datetime and discard time.
+df.timestamp = pd.to_datetime(df.timestamp).dt.date
 # Plot the closing price (the free tier has no adjusted close).
 df.plot(x='timestamp', y='close')
 plt.title(myticker + ' Stock Price')

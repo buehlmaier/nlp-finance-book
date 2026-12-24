@@ -12,7 +12,8 @@ df = df[['TICKER', 'date', 'RET']] # Just ticker, date, and stock returns.
 # Calculate the cumulative stock returns. They show by how much each
 # stock price has gone up or down during our sample's time period.
 df.RET = np.log(1 + df.RET) # Convert to log-returns so that we can sum them up.
-df = df.sort_values(['TICKER', 'date']) # Ensure data is sorted before running `cumsum`.
+# Ensure data is sorted before running `cumsum`.
+df = df.sort_values(['TICKER', 'date'])
 df['cum_RET'] = \
     df.\
     groupby('TICKER')['RET'].\

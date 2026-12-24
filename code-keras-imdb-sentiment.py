@@ -211,9 +211,12 @@ print(report)
 # in the same way as the training data. Here's how:
 from nltk.tokenize import word_tokenize
 reviews = [
-    "I absolutely loved this movie! The performances were outstanding and the plot was gripping.",
-    "This was the worst film I have ever seen. Completely boring and a waste of time.",
-    "An average movie with some good moments but overall not impressive."
+    "I absolutely loved this movie! The performances were "
+    "outstanding and the plot was gripping.",
+    "This was the worst film I have ever seen. Completely "
+    "boring and a waste of time.",
+    "An average movie with some good moments but overall not "
+    "impressive."
 ]
 for review in reviews:
     print(review)

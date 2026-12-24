@@ -46,7 +46,8 @@ model = api.load('glove-twitter-25')
 # Compute the sparse term similarity matrix.
 termsim_matrix = \
     SparseTermSimilarityMatrix(
-        WordEmbeddingSimilarityIndex(model), # Cosine similarities between word embeddings.
+        # Cosine similarities between word embeddings.
+        WordEmbeddingSimilarityIndex(model),
         d,                                   # Dictionary from BoW.
         tfidf)                               # tf-idf model.
 # Define a function to compute the soft cosine measure (SCM).
